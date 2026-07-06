@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CotizaPro – Onboarding Paso 2</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles/onboarding.css" />
+  </head>
+  <body>
+    <!-- NAV — igual que step 1 -->
+    <nav>
+      <a href="#" class="logo">
+        <div class="logo-icon">Ed</div>
+        CotizaPro
+      </a>
+      <div class="nav-help">
+        <svg
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <circle cx="12" cy="12" r="10" />
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+          <line x1="12" y1="17" x2="12.01" y2="17" />
+        </svg>
+        ¿Necesitas ayuda?
+      </div>
+    </nav>
+
+    <!-- LAYOUT — igual que step 1 -->
+    <div class="layout">
+      <!-- SIDEBAR — misma estructura que step 1 -->
+      <aside>
+        <div>
+          <div class="sidebar-title">¡Bienvenido a CotizaPro!</div>
+          <div class="sidebar-sub">
+            Vamos a configurar tu negocio<br />en 5 pasos fáciles.
+          </div>
+        </div>
+
+        <div class="steps">
+          <!-- Step 1 — completado -->
+          <div class="step-item done">
+            <div class="step-num done">✓</div>
+            <div style="display: flex; gap: 12px; align-items: flex-start">
+              <div class="step-icon-wrap">
+                <svg
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <rect x="2" y="7" width="20" height="14" rx="2" />
+                  <path d="M16 3H8a2 2 0 0 0-2 2v2h12V5a2 2 0 0 0-2-2z" />
+                </svg>
+              </div>
+              <div class="step-text">
+                <div class="step-label">Información de tu negocio</div>
+                <div class="step-desc">Completado</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2 — activo -->
+          <div class="step-item active">
+            <div class="step-num">2</div>
+            <div style="display: flex; gap: 12px; align-items: flex-start">
+              <div class="step-icon-wrap">
+                <svg
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
+                  />
+                </svg>
+              </div>
+              <div class="step-text">
+                <div class="step-label">Agrega tus servicios</div>
+                <div class="step-desc">Agrega los servicios que ofreces</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div style="display: flex; gap: 12px; align-items: flex-start">
+              <div class="step-icon-wrap">
+                <svg
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <circle cx="12" cy="12" r="3" />
+                  <path d="M19.07 4.93A10 10 0 1 0 21 12" />
+                </svg>
+              </div>
+              <div class="step-text">
+                <div class="step-label">Personaliza tu página</div>
+                <div class="step-desc">
+                  Elige colores y personaliza<br />tu página
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="step-item">
+            <div class="step-num">4</div>
+            <div style="display: flex; gap: 12px; align-items: flex-start">
+              <div class="step-icon-wrap">
+                <svg
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"
+                  />
+                  <path
+                    d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"
+                  />
+                </svg>
+              </div>
+              <div class="step-text">
+                <div class="step-label">Obtén tu enlace</div>
+                <div class="step-desc">Te daremos tu enlace público</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 5 -->
+          <div class="step-item">
+            <div class="step-num">5</div>
+            <div style="display: flex; gap: 12px; align-items: flex-start">
+              <div class="step-icon-wrap">
+                <svg
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+              </div>
+              <div class="step-text">
+                <div class="step-label">¡Listo!</div>
+                <div class="step-desc">
+                  Tu página estará lista para<br />recibir clientes
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN -->
+      <main>
+        <div class="page-title">Agrega tus servicios</div>
+        <div class="page-sub">
+          Añade los servicios o productos que ofreces con sus precios.
+        </div>
+
+        <div class="card">
+          <!-- Header de la tabla con botón agregar -->
+          <div class="table-toolbar">
+            <span class="table-count" id="serviceCount">5 servicios</span>
+            <button class="btn-add-service" id="btnAddService">
+              <svg
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2.5"
+              >
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              Agregar servicio
+            </button>
+          </div>
+
+          <!-- Tabla -->
+          <div class="table-header">
+            <div class="th">Servicio</div>
+            <div class="th">Precio</div>
+            <div class="th">Unidad</div>
+            <div class="th center">Acciones</div>
+          </div>
+
+          <!-- Lista de servicios -->
+          <div id="serviceList">
+            <!-- Las filas se generan por JS -->
+          </div>
+
+          <!-- Empty state -->
+          <div class="empty-state" id="emptyState" style="display: none">
+            <svg
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="#ccc"
+              stroke-width="1.5"
+              width="40"
+              height="40"
+            >
+              <path
+                d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
+              />
+            </svg>
+            <p>
+              Aún no has agregado servicios.<br />Haz clic en "Agregar servicio"
+              para comenzar.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tip -->
+        <div class="tip-box">
+          <svg
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+          Consejo: Sé específico con tus servicios y precios para generar más
+          confianza.
+        </div>
+
+        <!-- Footer — igual que step 1 -->
+        <div class="form-footer">
+          <div class="progress-section">
+            <span class="progress-label">Paso 2 de 5</span>
+            <div class="progress-bar-track">
+              <div class="progress-bar-fill" style="width: 40%"></div>
+            </div>
+          </div>
+          <div style="display: flex; gap: 12px">
+            <button class="btn-back" id="btnBack">
+              <svg
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2.5"
+              >
+                <path d="M19 12H5M12 19l-7-7 7-7" />
+              </svg>
+              Volver
+            </button>
+            <button class="btn-primary" id="btnContinue">
+              Continuar
+              <svg
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2.5"
+              >
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- MODAL — Agregar / Editar servicio -->
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal">
+        <div class="modal-title" id="modalTitle">Agregar servicio</div>
+
+        <div class="field" style="margin-bottom: 16px">
+          <label>Nombre del servicio</label>
+          <input
+            type="text"
+            id="inputName"
+            placeholder="Ej: Pintura de interiores"
+          />
+        </div>
+
+        <div
+          style="
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+          "
+        >
+          <div class="field">
+            <label>Precio (S/)</label>
+            <input
+              type="number"
+              id="inputPrice"
+              placeholder="0.00"
+              min="0"
+              step="0.01"
+            />
+          </div>
+          <div class="field">
+            <label>Unidad</label>
+            <select id="inputUnit">
+              <option value="m²">m²</option>
+              <option value="m">m</option>
+              <option value="unidad">unidad</option>
+              <option value="hora">hora</option>
+              <option value="punto">punto</option>
+              <option value="global">global</option>
+              <option value="kg">kg</option>
+              <option value="día">día</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom: 8px">
+          <label
+            >Descripción
+            <span style="color: #aaa; font-weight: 400">(opcional)</span></label
+          >
+          <input
+            type="text"
+            id="inputDesc"
+            placeholder="Ej: Incluye materiales y mano de obra"
+          />
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+          <button class="btn-save" id="modalBtnSave" onclick="saveModal()">
+            Agregar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/config/supabase.js"></script>
+    <script src="../js/onboarding/onboarding-step2.js"></script>
+  </body>
+</html>

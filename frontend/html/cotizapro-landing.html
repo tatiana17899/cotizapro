@@ -53,8 +53,10 @@
         <a href="#ejemplos">Ejemplos</a>
         <a href="#precios">Precios</a>
         <a href="#faq">Preguntas frecuentes</a>
-        <a href="#" class="btn-ghost-mobile">Iniciar sesión</a>
-        <a href="#" class="btn-primary-mobile">Crear mi página gratis</a>
+        <a href="./login.html" class="btn-ghost-mobile">Iniciar sesión</a>
+        <a href="./register.html" class="btn-primary-mobile"
+          >Crear mi página gratis</a
+        >
       </div>
 
       <!-- HERO -->
@@ -85,7 +87,9 @@
               </div>
             </div>
             <div class="hero-actions">
-              <a href="#" class="btn-hero">Crear mi página gratis &rarr;</a>
+              <a href="./register.html" class="btn-hero"
+                >Crear mi página gratis &rarr;</a
+              >
               <a href="#" class="btn-outline-hero">
                 <div class="btn-play-icon">
                   <svg width="10" height="12" viewBox="0 0 10 12" fill="none">
@@ -432,93 +436,141 @@
     <!-- PRICING -->
     <div id="precios" class="pricing-section">
       <div class="pricing-inner">
+        <div class="pricing-trial-badge">
+          🎁 14 días gratis en cualquier plan · Sin tarjeta de crédito
+        </div>
+
         <h2 class="pricing-title">
           Precios <span>simples y transparentes</span>
         </h2>
+
+        <!-- Toggle moneda -->
+        <div class="currency-toggle">
+          <button
+            class="currency-btn active"
+            id="btnSoles"
+            onclick="setCurrency('soles')"
+          >
+            🇵🇪 Soles (S/)
+          </button>
+          <button
+            class="currency-btn"
+            id="btnDollars"
+            onclick="setCurrency('dollars')"
+          >
+            🌎 Dólares ($)
+          </button>
+        </div>
+
         <div class="pricing-grid">
-          <!-- FREE -->
+          <!-- STARTER -->
           <div class="pricing-card">
-            <div class="plan-name">Gratis</div>
+            <div class="plan-tag">Para emprendedores</div>
+            <div class="plan-name">Starter</div>
             <div class="plan-price">
-              <span class="plan-currency">S/</span>
-              <span class="plan-amount">0</span>
+              <span class="plan-currency" id="currency1">S/</span>
+              <span class="plan-amount" id="price1">20</span>
               <span class="plan-period">/mes</span>
             </div>
+            <div class="plan-trial">✨ 14 días gratis para empezar</div>
             <ul class="plan-features">
-              <li><span class="check">✓</span> Hasta 5 servicios</li>
+              <li><span class="check">✓</span> Hasta 8 servicios</li>
+              <li><span class="check">✓</span> Hasta 30 solicitudes al mes</li>
               <li><span class="check">✓</span> Página pública de cotización</li>
-              <li><span class="check">✓</span> Hasta 20 solicitudes al mes</li>
+              <li>
+                <span class="check">✓</span> QR personalizado con tu color
+              </li>
+              <li>
+                <span class="check">✓</span> Enlace cotizapro.com/tu-negocio
+              </li>
               <li><span class="check">✓</span> Soporte por email</li>
             </ul>
-            <button class="btn-plan-ghost">Comenzar gratis</button>
+            <a href="register.html" class="btn-plan-ghost">Empezar gratis →</a>
           </div>
+
           <!-- PRO -->
           <div class="pricing-card featured">
-            <div class="popular-badge">Más popular</div>
+            <div class="popular-badge">⭐ Más popular</div>
+            <div class="plan-tag">Para negocios en crecimiento</div>
             <div class="plan-name">Pro</div>
             <div class="plan-price">
-              <span class="plan-currency">S/</span>
-              <span class="plan-amount">19</span>
+              <span class="plan-currency" id="currency2">S/</span>
+              <span class="plan-amount" id="price2">50</span>
               <span class="plan-period">/mes</span>
             </div>
+            <div class="plan-trial">✨ 14 días gratis · luego S/ 50/mes</div>
             <ul class="plan-features">
               <li><span class="check">✓</span> Servicios ilimitados</li>
               <li><span class="check">✓</span> Solicitudes ilimitadas</li>
-              <li>
-                <span class="check">✓</span> Dominio personalizado (tu marca)
-              </li>
-              <li><span class="check">✓</span> Integración con WhatsApp</li>
-              <li><span class="check">✓</span> Estadísticas básicas</li>
+              <li><span class="check">✓</span> Estadísticas de visitas</li>
+              <li><span class="check">✓</span> Mensaje WhatsApp automático</li>
+              <li><span class="check">✓</span> QR con logo de tu negocio</li>
               <li><span class="check">✓</span> Soporte prioritario</li>
             </ul>
-            <button class="btn-plan-filled">Empezar con Pro</button>
+            <a href="register.html" class="btn-plan-filled"
+              >Empezar con Pro gratis →</a
+            >
           </div>
-          <!-- EMPRESA -->
+
+          <!-- NEGOCIO -->
           <div class="pricing-card">
-            <div class="plan-name">Empresa</div>
+            <div class="plan-tag">Para equipos</div>
+            <div class="plan-name">Negocio</div>
             <div class="plan-price">
-              <span class="plan-currency">S/</span>
-              <span class="plan-amount">49</span>
+              <span class="plan-currency" id="currency3">S/</span>
+              <span class="plan-amount" id="price3">90</span>
               <span class="plan-period">/mes</span>
             </div>
+            <div class="plan-trial">✨ 14 días gratis · luego S/ 90/mes</div>
             <ul class="plan-features">
               <li><span class="check">✓</span> Todo lo de Pro</li>
-              <li><span class="check">✓</span> Múltiples usuarios</li>
+              <li><span class="check">✓</span> Hasta 3 usuarios</li>
+              <li><span class="check">✓</span> Reportes en PDF</li>
               <li><span class="check">✓</span> Marca blanca</li>
-              <li><span class="check">✓</span> Reportes avanzados</li>
-              <li><span class="check">✓</span> Soporte 24/7</li>
+              <li><span class="check">✓</span> Soporte 24/7 por WhatsApp</li>
             </ul>
-            <button class="btn-plan-outline">Contactar ventas</button>
+            <a href="register.html" class="btn-plan-outline"
+              >Empezar gratis →</a
+            >
           </div>
         </div>
-        <!-- Benefits -->
-        <div class="pricing-benefits">
-          <div class="benefit-item">
-            <div class="benefit-icon">🔓</div>
+
+        <!-- Beneficios -->
+        <div class="plan-compare">
+          <div class="compare-item">
+            <div class="compare-icon">💰</div>
             <div>
-              <div class="benefit-title">Sin permanencia</div>
-              <div class="benefit-desc">Cancela cuando quieras</div>
+              <div class="compare-title">Menos de S/ 1 al día</div>
+              <div class="compare-desc">
+                El plan Starter cuesta menos que un café
+              </div>
             </div>
           </div>
-          <div class="benefit-item">
-            <div class="benefit-icon">🔄</div>
+          <div class="compare-item">
+            <div class="compare-icon">📈</div>
             <div>
-              <div class="benefit-title">Actualizaciones</div>
-              <div class="benefit-desc">Siempre incluidas</div>
+              <div class="compare-title">Se paga solo</div>
+              <div class="compare-desc">
+                1 cliente extra al mes cubre el costo
+              </div>
             </div>
           </div>
-          <div class="benefit-item">
-            <div class="benefit-icon">🔒</div>
+          <div class="compare-item">
+            <div class="compare-icon">🌎</div>
             <div>
-              <div class="benefit-title">Seguridad</div>
-              <div class="benefit-desc">Tus datos están protegidos</div>
+              <div class="compare-title">Disponible en toda LATAM</div>
+              <div class="compare-desc">
+                Perú, México, Colombia, Argentina y más
+              </div>
             </div>
           </div>
-          <div class="benefit-item">
-            <div class="benefit-icon">🆓</div>
+          <div class="compare-item">
+            <div class="compare-icon">🔓</div>
             <div>
-              <div class="benefit-title">Prueba gratis</div>
-              <div class="benefit-desc">Sin tarjeta de crédito</div>
+              <div class="compare-title">Sin permanencia</div>
+              <div class="compare-desc">
+                Cancela cuando quieras, sin penalidades
+              </div>
             </div>
           </div>
         </div>
@@ -672,5 +724,7 @@
       </div>
     </footer>
     <script src="../js/landing.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/config/supabase.js"></script>
   </body>
 </html>

@@ -599,3 +599,80 @@ body {
     font-size: 11px;
   }
 }
+/* ── TEAM SELECTOR ── */
+.team-selector {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.team-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 8px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+  background: var(--bg-page);
+}
+.team-option:hover {
+  border-color: var(--brand);
+  background: var(--brand-light);
+}
+.team-option.selected {
+  border-color: var(--brand);
+  background: var(--brand-light);
+  box-shadow: 0 0 0 3px rgba(79, 57, 246, 0.12);
+}
+.team-emoji {
+  font-size: 22px;
+}
+.team-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.team-range {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* ── PLAN RECOMMENDATION ── */
+.plan-recommendation {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  transition: all 0.3s ease;
+}
+.plan-recommendation.starter {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #15803d;
+}
+.plan-recommendation.pro {
+  background: #eef0ff;
+  border: 1px solid #c7d2fe;
+  color: var(--brand);
+}
+.plan-recommendation.negocio {
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #c2410c;
+}
+.plan-rec-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+  .team-selector {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

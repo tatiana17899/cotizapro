@@ -1496,3 +1496,206 @@ footer {
     display: none;
   }
 }
+/* ── PRICING NUEVO ── */
+.pricing-trial-badge {
+  text-align: center;
+  background: linear-gradient(135deg, #5b4cf5, #7c6ff7);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 24px;
+  border-radius: 99px;
+  width: fit-content;
+  margin: 0 auto 20px;
+}
+
+.plan-tag {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.plan-trial {
+  font-size: 12px;
+  color: #22c55e;
+  font-weight: 600;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.plan-feature-no {
+  opacity: 0.45;
+}
+
+.cross {
+  color: #aaa;
+  font-size: 15px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ── COMPARE ── */
+.plan-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.compare-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  background: var(--bg-soft, #f8f8ff);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.compare-icon {
+  font-size: 22px;
+  width: 40px;
+  height: 40px;
+  background: var(--purple-light, #eef0ff);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.compare-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 3px;
+}
+
+.compare-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+@media (max-width: 768px) {
+  .plan-compare {
+    grid-template-columns: 1fr;
+  }
+  .pricing-trial-badge {
+    font-size: 12px;
+    padding: 8px 16px;
+    text-align: center;
+  }
+}
+/* ── CURRENCY TOGGLE ── */
+.currency-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f3f4f6;
+  border-radius: 99px;
+  padding: 4px;
+  width: fit-content;
+  margin: 0 auto 36px;
+}
+.currency-btn {
+  padding: 8px 20px;
+  border-radius: 99px;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+.currency-btn.active {
+  background: white;
+  color: var(--purple);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* ── PRICING NUEVO ── */
+.pricing-trial-badge {
+  text-align: center;
+  background: linear-gradient(135deg, #5b4cf5, #7c6ff7);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 24px;
+  border-radius: 99px;
+  width: fit-content;
+  margin: 0 auto 20px;
+}
+.plan-tag {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+.plan-trial {
+  font-size: 12px;
+  color: #22c55e;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* ── COMPARE ── */
+.plan-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 32px;
+}
+.compare-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  background: var(--bg-soft, #f8f8ff);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+.compare-icon {
+  font-size: 22px;
+  width: 40px;
+  height: 40px;
+  background: var(--purple-light, #eef0ff);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.compare-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 3px;
+}
+.compare-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+@media (max-width: 768px) {
+  .plan-compare {
+    grid-template-columns: 1fr;
+  }
+  .currency-toggle {
+    margin-bottom: 24px;
+  }
+  .pricing-trial-badge {
+    font-size: 12px;
+    padding: 8px 16px;
+  }
+}

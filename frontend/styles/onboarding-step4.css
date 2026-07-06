@@ -1,0 +1,253 @@
+/* ── LINK HERO CARD ── */
+.link-hero-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+.link-hero-icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+.link-hero-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+.link-hero-sub {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+/* ── LINK BOX ── */
+.link-box {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border: 2px solid var(--brand, #5c3eec);
+  border-radius: 12px;
+  overflow: hidden;
+  max-width: 520px;
+  margin: 0 auto 24px;
+  background: var(--brand-light, #eee9fd);
+}
+.link-url {
+  flex: 1;
+  padding: 13px 16px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--brand, #5c3eec);
+  text-align: left;
+  word-break: break-all;
+}
+.btn-copy {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 13px 20px;
+  background: var(--brand, #5c3eec);
+  color: #fff;
+  border: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+.btn-copy:hover {
+  background: var(--brand-dark, #4228cc);
+}
+.btn-copy.copied {
+  background: #22c55e;
+}
+
+/* ── SHARE ── */
+.share-section {
+  margin-top: 8px;
+}
+.share-label {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+.share-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.share-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 9px;
+  border: none;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    opacity 0.2s,
+    transform 0.1s;
+}
+.share-btn:hover {
+  opacity: 0.88;
+}
+.share-btn:active {
+  transform: scale(0.97);
+}
+.share-btn.whatsapp {
+  background: #22c55e;
+  color: #fff;
+}
+.share-btn.facebook {
+  background: #1877f2;
+  color: #fff;
+}
+.share-btn.instagram {
+  background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
+  color: #fff;
+}
+.share-btn.copy-link {
+  background: #f3f4f6;
+  color: var(--text-primary);
+  border: 1.5px solid var(--border);
+}
+
+/* ── QR CARD ── */
+.qr-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 32px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.qr-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+.qr-sub {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 20px;
+  max-width: 380px;
+}
+.btn-download-qr {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border: 1.5px solid var(--brand, #5c3eec);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--brand, #5c3eec);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.btn-download-qr:hover {
+  background: var(--brand, #5c3eec);
+  color: #fff;
+}
+.qr-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg, #f9fafb);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+#qrCanvas {
+  border-radius: 6px;
+}
+.qr-url-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* ── WA SHARE CARD ── */
+.wa-share-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+.wa-share-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+.wa-msg-box {
+  background: #e5ddd5;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: #1a1a2e;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+.btn-send-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  background: #22c55e;
+  color: #fff;
+  border: none;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-send-wa:hover {
+  background: #16a34a;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .qr-card {
+    grid-template-columns: 1fr;
+  }
+  .qr-box {
+    width: fit-content;
+    margin: 0 auto;
+  }
+  .share-buttons {
+    gap: 8px;
+  }
+  .share-btn {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}

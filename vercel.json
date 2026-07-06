@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/((?!html/|styles/|js/|assets/|favicon.ico).*)",
+      "destination": "/html/pagina-publica.html?slug=$1"
+    }
+  ]
+}

@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cotiza al instante</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #5c3eec;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        margin: 0;
+        background: #f7f7fb;
+        color: #17171f;
+      }
+      .banner {
+        background: var(--primary);
+        color: #fff;
+        padding: 32px 20px;
+        text-align: center;
+      }
+      .banner img {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        object-fit: cover;
+        background: #fff;
+        margin-bottom: 12px;
+      }
+      .banner h1 {
+        margin: 0 0 6px;
+        font-size: 22px;
+      }
+      .banner p {
+        margin: 0;
+        opacity: 0.9;
+        font-size: 14px;
+      }
+      .container {
+        max-width: 640px;
+        margin: -20px auto 0;
+        padding: 0 16px 40px;
+      }
+      .card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 20px;
+        margin-top: 16px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      }
+      .service {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid #eee;
+      }
+      .service:last-child {
+        border-bottom: none;
+      }
+      .service-name {
+        font-weight: 600;
+      }
+      .service-desc {
+        font-size: 13px;
+        color: #777;
+        margin-top: 2px;
+      }
+      .service-price {
+        font-weight: 700;
+        color: var(--primary);
+        white-space: nowrap;
+      }
+      .qty-input {
+        width: 48px;
+        text-align: center;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 4px;
+      }
+      .total-bar {
+        position: sticky;
+        bottom: 0;
+        background: #fff;
+        border-top: 1px solid #eee;
+        padding: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 16px;
+        border-radius: 16px;
+        box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
+      }
+      .btn-quote {
+        background: var(--primary);
+        color: #fff;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 10px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .state-msg {
+        text-align: center;
+        padding: 60px 20px;
+        color: #777;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div class="state-msg">Cargando página del negocio…</div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config/supabase.js"></script>
+    <script>
+      // ─── Obtener slug desde la URL ─────────────────────────
+      // Opción A (recomendada con rewrite del hosting): /mi-negocio -> esta página,
+      //   con el slug pasado como query param por el rewrite: ?slug=mi-negocio
+      // Opción B (mientras configuras el rewrite): pagina-publica.html?slug=mi-negocio
+      function getSlugFromUrl() {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("slug")) return params.get("slug");
+
+        // Si no hay query param, tomamos el último segmento del path
+        // (útil si ya configuraste el rewrite /:slug -> /pagina-publica.html)
+        const parts = window.location.pathname.split("/").filter(Boolean);
+        return parts[parts.length - 1] || null;
+      }
+
+      async function loadBusinessPage() {
+        const app = document.getElementById("app");
+        const slug = getSlugFromUrl();
+
+        if (!slug) {
+          app.innerHTML = `<div class="state-msg">No se especificó ningún negocio.</div>`;
+          return;
+        }
+
+        // 1. Negocio
+        const { data: business, error: bizErr } = await supabaseClient
+          .from("businesses")
+          .select("*")
+          .eq("slug", slug)
+          .single();
+
+        if (bizErr || !business) {
+          app.innerHTML = `<div class="state-msg">Esta página no existe o el enlace es incorrecto.</div>`;
+          return;
+        }
+
+        // 2. Servicios activos
+        const { data: services } = await supabaseClient
+          .from("services")
+          .select("*")
+          .eq("business_id", business.id)
+          .eq("is_active", true)
+          .order("position", { ascending: true });
+
+        // 3. Configuración de la página
+        const { data: settings } = await supabaseClient
+          .from("page_settings")
+          .select("*")
+          .eq("business_id", business.id)
+          .single();
+
+        renderPage(business, services || [], settings || {});
+      }
+
+      function renderPage(business, services, settings) {
+        const app = document.getElementById("app");
+        const color = settings.primary_color || "#5c3eec";
+        document.documentElement.style.setProperty("--primary", color);
+
+        const logoHtml = business.logo_url
+          ? `<img src="${business.logo_url}" alt="${business.name}" />`
+          : `<div style="width:64px;height:64px;border-radius:50%;background:#fff;color:${color};display:flex;align-items:center;justify-content:center;font-weight:700;font-size:24px;margin:0 auto 12px;">${(business.name || "N")[0].toUpperCase()}</div>`;
+
+        const servicesHtml = services.length
+          ? services
+              .map(
+                (s) => `
+              <div class="service" data-price="${s.price}" data-name="${s.name}">
+                <div>
+                  <div class="service-name">${s.name}</div>
+                  ${s.description ? `<div class="service-desc">${s.description}</div>` : ""}
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <div class="service-price">S/ ${Number(s.price).toFixed(2)}${s.unit ? ` / ${s.unit}` : ""}</div>
+                  <input type="number" class="qty-input" min="0" value="0" />
+                </div>
+              </div>`,
+              )
+              .join("")
+          : `<div class="state-msg">Este negocio aún no tiene servicios publicados.</div>`;
+
+        app.innerHTML = `
+          <div class="banner">
+            ${logoHtml}
+            <h1>${business.name}</h1>
+            <p>${settings.welcome_msg || "Calcula tu cotización al instante"}</p>
+          </div>
+          <div class="container">
+            <div class="card">
+              ${servicesHtml}
+            </div>
+            <div class="total-bar">
+              <div>
+                <div style="font-size:12px;color:#777;">Total estimado</div>
+                <div id="totalAmount" style="font-size:20px;font-weight:700;">S/ 0.00</div>
+              </div>
+              <button class="btn-quote" id="btnQuote">Solicitar cotización</button>
+            </div>
+          </div>
+        `;
+
+        document.querySelectorAll(".qty-input").forEach((input) => {
+          input.addEventListener("input", updateTotal);
+        });
+
+        document.getElementById("btnQuote").addEventListener("click", () => {
+          submitQuote(business, settings);
+        });
+      }
+
+      function updateTotal() {
+        let total = 0;
+        document.querySelectorAll(".service").forEach((row) => {
+          const price = parseFloat(row.dataset.price) || 0;
+          const qty = parseInt(row.querySelector(".qty-input").value) || 0;
+          total += price * qty;
+        });
+        document.getElementById("totalAmount").textContent =
+          "S/ " + total.toFixed(2);
+      }
+
+      async function submitQuote(business, settings) {
+        const items = [];
+        let total = 0;
+        document.querySelectorAll(".service").forEach((row) => {
+          const qty = parseInt(row.querySelector(".qty-input").value) || 0;
+          if (qty > 0) {
+            const price = parseFloat(row.dataset.price) || 0;
+            items.push({ name: row.dataset.name, qty, price });
+            total += price * qty;
+          }
+        });
+
+        if (items.length === 0) {
+          alert("Selecciona al menos un servicio antes de cotizar.");
+          return;
+        }
+
+        const clientName = prompt("Ingresa tu nombre para la cotización:");
+        if (!clientName) return;
+
+        const { error } = await supabaseClient.from("quote_requests").insert({
+          business_id: business.id,
+          client_name: clientName,
+          items: items,
+          total: total,
+          status: "pending",
+        });
+
+        if (error) {
+          alert("Hubo un error al enviar tu cotización. Intenta de nuevo.");
+          console.error(error);
+          return;
+        }
+
+        if (settings.show_whatsapp && business.whatsapp) {
+          const msg = `${settings.banner_text || "Hola! Me interesa cotizar lo siguiente:"}\n\n${items
+            .map(
+              (i) =>
+                `- ${i.name} x${i.qty}: S/ ${(i.price * i.qty).toFixed(2)}`,
+            )
+            .join("\n")}\n\nTotal: S/ ${total.toFixed(2)}`;
+          window.open(
+            `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(msg)}`,
+            "_blank",
+          );
+        } else {
+          alert(
+            "¡Cotización enviada! El negocio se pondrá en contacto contigo.",
+          );
+        }
+      }
+
+      loadBusinessPage();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,342 @@
+/* ── STEP 3 GRID ── */
+.step3-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+/* ── CONTROL CARDS ── */
+.controls-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.control-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+}
+.control-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.control-icon {
+  font-size: 22px;
+  width: 40px;
+  height: 40px;
+  background: var(--brand-light, #eee9fd);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.control-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.control-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ── COLOR PALETTE ── */
+.color-palette {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.color-swatch {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 3px solid transparent;
+  transition:
+    transform 0.15s,
+    border-color 0.15s;
+  position: relative;
+}
+.color-swatch:hover {
+  transform: scale(1.15);
+}
+.color-swatch.selected {
+  border-color: #fff;
+  box-shadow: 0 0 0 3px var(--brand, #5c3eec);
+  transform: scale(1.1);
+}
+.custom-color {
+  background: linear-gradient(135deg, #f0f, #0ff, #ff0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.custom-color input[type="color"] {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.custom-color svg {
+  color: white;
+  pointer-events: none;
+}
+
+/* ── INPUTS ── */
+.input-counter-wrap {
+  position: relative;
+}
+.control-input {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text-primary);
+  background: var(--bg, #f9fafb);
+  outline: none;
+  transition: border-color 0.2s;
+  resize: none;
+}
+.control-input:focus {
+  border-color: var(--brand, #5c3eec);
+  background: #fff;
+}
+.char-counter {
+  position: absolute;
+  bottom: 10px;
+  right: 12px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* ── WHATSAPP OPTIONS ── */
+.wa-options {
+  display: flex;
+  gap: 10px;
+}
+.wa-option {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+  user-select: none;
+}
+.wa-option.selected {
+  border-color: var(--brand, #5c3eec);
+  background: var(--brand-light, #eee9fd);
+  color: var(--brand, #5c3eec);
+}
+.wa-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── WA PREVIEW MSG ── */
+.wa-preview-msg {
+  margin-top: 14px;
+  background: #e5ddd5;
+  border-radius: 10px;
+  padding: 12px;
+}
+.wa-bubble {
+  background: #fff;
+  border-radius: 0 10px 10px 10px;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: #1a1a2e;
+  line-height: 1.6;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  max-width: 90%;
+}
+.wa-time {
+  font-size: 10px;
+  color: #888;
+  text-align: right;
+  margin-top: 4px;
+}
+
+/* ── PREVIEW COLUMN ── */
+.preview-col {
+  position: sticky;
+  top: 24px;
+}
+.preview-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+.preview-badge {
+  background: #22c55e;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+}
+
+/* ── PREVIEW PHONE ── */
+.preview-phone {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(91, 76, 245, 0.1);
+}
+.preview-bar {
+  background: #f5f5f8;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.preview-dots {
+  display: flex;
+  gap: 5px;
+}
+.preview-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: block;
+}
+.preview-url {
+  flex: 1;
+  background: #fff;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  padding: 3px 10px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.preview-content {
+  padding: 16px;
+}
+.preview-company {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.preview-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.preview-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.preview-company-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.preview-welcome {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ── PREVIEW SERVICES ── */
+.preview-service-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 12px;
+}
+.preview-service-row:last-child {
+  border-bottom: none;
+}
+.preview-service-name {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.preview-service-price {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+.preview-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0 10px;
+  border-top: 1px solid var(--border);
+  margin-top: 4px;
+}
+.preview-total span:first-child {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.preview-total-amount {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--brand, #5c3eec);
+}
+.preview-wa-btn {
+  width: 100%;
+  padding: 11px;
+  border: none;
+  border-radius: 10px;
+  background: #22c55e;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-family: inherit;
+  transition: opacity 0.2s;
+  margin-top: 12px;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .step3-grid {
+    grid-template-columns: 1fr;
+  }
+  .preview-col {
+    position: static;
+  }
+}

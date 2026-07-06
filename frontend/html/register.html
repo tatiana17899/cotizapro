@@ -12,7 +12,7 @@
   </head>
   <body>
     <div class="page">
-      <!-- LEFT: igual que login -->
+      <!-- LEFT -->
       <div class="left">
         <a class="logo" href="#">
           <div class="logo-icon">
@@ -52,8 +52,7 @@
           </div>
           <h1>Crea tu página de cotización y recibe más clientes</h1>
           <p class="sub">
-            Regístrate gratis y crea tu página de cotización en menos de 5
-            minutos.
+            Regístrate gratis y crea tu página en menos de 5 minutos.
           </p>
           <div class="features">
             <div class="feature">
@@ -181,13 +180,27 @@
         </div>
       </div>
 
-      <!-- RIGHT: FORMULARIO REGISTRO -->
+      <!-- RIGHT -->
       <div class="right">
         <div class="card">
           <h2>Crear cuenta gratis</h2>
-          <p class="subtitle">Empieza hoy. Sin tarjeta de crédito.</p>
+          <p class="subtitle">14 días gratis · Sin tarjeta de crédito.</p>
 
-          <!-- Nombre del negocio -->
+          <div
+            id="error-msg"
+            style="
+              display: none;
+              background: #fef2f2;
+              border: 1px solid #fecaca;
+              color: #dc2626;
+              padding: 10px 14px;
+              border-radius: 8px;
+              font-size: 13px;
+              margin-bottom: 16px;
+            "
+          ></div>
+
+          <!-- Nombre -->
           <div class="form-group">
             <label for="negocio">Nombre de tu negocio</label>
             <div class="input-wrap">
@@ -236,6 +249,56 @@
                 id="email"
                 placeholder="tucorreo@ejemplo.com"
               />
+            </div>
+          </div>
+
+          <!-- Tamaño del equipo -->
+          <div class="form-group">
+            <label>¿Cuántas personas hay en tu negocio?</label>
+            <div class="team-selector" id="teamSelector">
+              <div
+                class="team-option selected"
+                data-value="1"
+                onclick="selectTeam(this)"
+              >
+                <div class="team-emoji">🧑</div>
+                <div class="team-label">Solo yo</div>
+                <div class="team-range">1 persona</div>
+              </div>
+              <div
+                class="team-option"
+                data-value="5"
+                onclick="selectTeam(this)"
+              >
+                <div class="team-emoji">👥</div>
+                <div class="team-label">Pequeño</div>
+                <div class="team-range">2 – 10</div>
+              </div>
+              <div
+                class="team-option"
+                data-value="15"
+                onclick="selectTeam(this)"
+              >
+                <div class="team-emoji">🏢</div>
+                <div class="team-label">Mediano</div>
+                <div class="team-range">11 – 30</div>
+              </div>
+              <div
+                class="team-option"
+                data-value="50"
+                onclick="selectTeam(this)"
+              >
+                <div class="team-emoji">🏭</div>
+                <div class="team-label">Grande</div>
+                <div class="team-range">30+</div>
+              </div>
+            </div>
+            <div class="plan-recommendation starter" id="planRecommendation">
+              <span class="plan-rec-icon">✨</span>
+              <span id="planRecText">
+                Te recomendamos el plan <strong>Starter</strong> — S/ 20/mes ·
+                Perfecto para emprendedores
+              </span>
             </div>
           </div>
 
@@ -373,6 +436,9 @@
         </div>
       </div>
     </div>
-    <script src="../js/login.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/config/supabase.js"></script>
+    <script src="../js/auth/register.js"></script>
   </body>
 </html>
